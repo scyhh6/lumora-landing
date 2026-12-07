@@ -174,7 +174,7 @@ export default function App() {
             className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.1] max-w-4xl transition-colors duration-[700ms]"
             style={{ fontFamily: "'Instrument Serif', serif", color: contentColor }}
           >
-            曹阅想
+            殷煜博哥哥
             <br />
             加油！！！
           </h1>
