@@ -174,9 +174,9 @@ export default function App() {
             className="text-4xl sm:text-5xl md:text-7xl lg:text-[5.5rem] leading-[1.1] max-w-4xl transition-colors duration-[700ms]"
             style={{ fontFamily: "'Instrument Serif', serif", color: contentColor }}
           >
-            Clarity in an Endlessly
+            曹阅想
             <br />
-            Noisy Universe
+            加油！！！
           </h1>
 
           <p
