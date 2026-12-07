@@ -75,7 +75,7 @@ export default function App() {
             className="text-xl sm:text-2xl italic"
             style={{ fontFamily: "'Instrument Serif', serif", color: '#fff' }}
           >
-            Lumora
+            hhhh
           </span>
 
           <div className="hidden md:flex items-center gap-6">
