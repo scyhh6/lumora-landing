@@ -12,7 +12,7 @@ export default function Community() {
       <div className="absolute inset-0 bg-black/40"></div>
 
       <div className="relative z-10 text-center px-6">
-        <h1 className="text-5xl text-white mb-6 font-serif">曹阅想加油</h1>
+        <h1 className="text-5xl text-white mb-6 font-serif">欢迎来到UNNC！！</h1>
         <p className="text-white/90 text-lg mb-8">Community</p>
         <Link
           to="/"
