@@ -1,5 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { Menu, X } from 'lucide-react';
+import { Routes, Route, Link } from 'react-router-dom';
+import Community from './Community';
 
 const videoData = [
   {
@@ -20,10 +22,15 @@ const videoData = [
   },
 ];
 
-const navLinks = ['How It Works', 'Features', 'Pricing', 'Community'];
+const navLinks = [
+  { name: 'How It Works', path: '#' },
+  { name: 'Features', path: '#' },
+  { name: 'Pricing', path: '#' },
+  { name: 'Community', path: '/community' },
+];
 const stats = ['60+ Deep Sessions', '12,000+ Creators', '4.8 User Satisfaction', 'Intentional-First Design'];
 
-export default function App() {
+function HomePage() {
   const [activeVideo, setActiveVideo] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -81,14 +88,14 @@ export default function App() {
           <div className="hidden md:flex items-center gap-6">
             <div className="liquid-glass rounded-full px-5 py-2 flex items-center gap-5">
               {navLinks.map((link) => (
-                <a
-                  key={link}
-                  href="#"
+                <Link
+                  key={link.name}
+                  to={link.path}
                   className="text-white/90 hover:text-white text-sm transition-colors"
                   style={{ fontFamily: 'system-ui, sans-serif' }}
                 >
-                  {link}
-                </a>
+                  {link.name}
+                </Link>
               ))}
               <button
                 className="bg-white text-black rounded-full px-4 py-1.5 text-sm font-medium"
@@ -130,9 +137,9 @@ export default function App() {
         >
           <div className="flex flex-col items-center gap-6" onClick={(e) => e.stopPropagation()}>
             {navLinks.map((link, i) => (
-              <a
-                key={link}
-                href="#"
+              <Link
+                key={link.name}
+                to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`text-white text-3xl transition-all duration-500 ${
                   mobileMenuOpen ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
@@ -143,8 +150,8 @@ export default function App() {
                   transitionTimingFunction: 'cubic-bezier(0.4,0,0.2,1)',
                 }}
               >
-                {link}
-              </a>
+                {link.name}
+              </Link>
             ))}
             <button
               onClick={() => setMobileMenuOpen(false)}
@@ -229,5 +236,14 @@ export default function App() {
         </div>
       </div>
     </section>
+  );
+}
+
+export default function App() {
+  return (
+    <Routes>
+      <Route path="/" element={<HomePage />} />
+      <Route path="/community" element={<Community />} />
+    </Routes>
   );
 }
